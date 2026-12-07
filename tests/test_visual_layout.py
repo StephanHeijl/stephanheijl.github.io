@@ -64,6 +64,15 @@ class VisualLayoutRegressionTests(unittest.TestCase):
             r"(?ms)^\s*html\s*\{(?:(?!\}).)*?overflow-x:\s*clip;",
         )
 
+    def test_rfdiffusion_context_is_collapsed_and_attributed(self):
+        content = RFDIFFUSION.read_text()
+        topics = re.findall(
+            r'<details class="info-tooltip">\s*'
+            r'<summary class="tooltip-header">ChatGPT \(GPT-3\) context: ([^<]+)</summary>',
+            content,
+        )
+        self.assertEqual(topics, ["Baker Lab", "AlphaFold", "CLIP"])
+
     def test_chemprop_animations_scale_their_fixed_coordinate_stage(self):
         for page in (MESSAGE_PASSING, MESSAGE_PROPAGATION):
             content = page.read_text()
